@@ -7,3 +7,4 @@
 index.html 中的 QUIZ 為原有 8 單元 85 題；本次保留逐字不變。教師課程設計、GDD、美術、後台問卷及發布說明在 docs 資料夾。獨立 air-unit-question-bank.json 是另外提供的空氣特性題庫草稿，不會載入遊戲。其 A/B 卷皆 10 題，目標分布 O1=2、O2=3、O3=2、O4=3，難度易 4、中 4、難 2。
 
 角色表情圖：player-expressions.svg。八個遊戲地形由 Canvas 繪製。
+角色圖集：sprites.svg，依提供的職業與敵人參考圖製作。開始畫面可分別選擇單元與場景。
