@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" shape-rendering="crispEdges">
+<rect width="640" height="240" fill="#fff"/>
+<defs>
+<g id="body">
+<!-- cape -->
+<path fill="#274f9e" d="M38 91h10v10h10v58h10v26h-8v10h-8v-8H34v8h-8v-10h-8v-26h10v-48h10z"/>
+<path fill="#366ac4" d="M25 101h10v44h-8v24h-6v-18h4zM52 101h8v48h6v20h-7v-18h-7z"/>
+<!-- boots and legs -->
+<path fill="#3a302d" d="M29 179h13v16H26v-7h-5v-6h8zM48 179h13v9h8v7H46v-9h2z"/>
+<path fill="#e5e8e8" d="M31 158h11v24H31zM47 158h11v24H47z"/>
+<path fill="#586274" d="M30 178h12v5H29zM47 178h12v5H47z"/>
+<!-- arms and gloves -->
+<path fill="#f1c79f" d="M20 104h10v33h-7v13h-8v-8h4zM58 104h9v29h6v12h-8v-8h-7z"/>
+<path fill="#e7edf2" d="M27 105h8v25h-8zM52 105h8v25h-8z"/>
+<!-- armor -->
+<path fill="#d9e0e7" d="M31 94h26v9h7v47h-9v16H33v-16h-9v-41h7z"/>
+<path fill="#f8f4f2" d="M35 100h18v39H35z"/>
+<path fill="#315bb1" d="M25 109h8v25h-8zM55 109h8v25h-8z"/>
+<path fill="#f07f42" d="M32 145h26v8H32z"/>
+<path fill="#e7c65a" d="M41 102h7v38h-7zM33 146h25v4H33z"/>
+<!-- neck and face -->
+<path fill="#e5b78c" d="M38 82h13v16H38z"/>
+<path fill="#f2c9a3" d="M33 50h25v34H33z"/>
+<!-- hair -->
+<path fill="#8c552e" d="M30 55V40h7V31h21v8h8v17h-7v-7h-8v7h-7v-5h-8v8z"/>
+<path fill="#b67a3e" d="M36 38h19v6H36zM32 48h7v7h-7z"/>
+<!-- headband -->
+<path fill="#244b9b" d="M32 54h27v5H32z"/>
+</g>
+</defs>
+<!-- happy -->
+<g transform="translate(0 0)"><use href="#body"/>
+<path fill="#27242c" d="M37 64h5v4h-5zM50 64h5v4h-5z"/>
+<path fill="#a64a42" d="M40 74h12v4H40z"/><path fill="#f8f4f2" d="M42 74h8v2h-8z"/>
+</g>
+<!-- sad -->
+<g transform="translate(160 0)"><use href="#body"/>
+<path fill="#27242c" d="M37 66h5v3h-5zM50 66h5v3h-5z"/>
+<path fill="#74423b" d="M40 78h12v3H40z"/>
+<path fill="#79533f" d="M35 61l7 3-1 2-7-3zM50 64l7-3 1 2-7 3z"/>
+</g>
+<!-- thinking -->
+<g transform="translate(320 0)"><use href="#body"/>
+<path fill="#27242c" d="M37 65h4v4h-4zM51 63h4v4h-4z"/>
+<path fill="#74423b" d="M42 76h9v3h-9z"/>
+<path fill="#f2c9a3" d="M60 116h13v10h-5v10h-9v-8h5v-7h-4z"/>
+</g>
+<!-- neutral -->
+<g transform="translate(480 0)"><use href="#body"/>
+<path fill="#27242c" d="M37 65h5v4h-5zM50 65h5v4h-5z"/>
+<path fill="#74423b" d="M41 76h10v3H41z"/>
+</g>
+</svg>
