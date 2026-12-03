@@ -2,7 +2,7 @@
 
 國小五年級校園永續戰棋。選擇領隊、完成前測，帶四位夥伴走過五個區域。點選仍可行動的我方角色，即可查看棋格和行動範圍。
 
-[開始遊戲](https://h67587840.github.io/final/) · [閱讀牛奶盒企劃與實作歷程](docs/milk-carton-journey.md)
+[開始遊戲](https://h67587840.github.io/final/) · [閱讀牛奶盒企劃與實作歷程](docs/milk-carton-journey.md) · [查看完整提示詞紀錄](docs/prompt-history.md)
 
 ---
 
