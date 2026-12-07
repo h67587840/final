@@ -5,7 +5,7 @@
 #turnBanner:empty{display:none}#turnBanner.enemy{background:#743d32}
 @media(prefers-reduced-motion:no-preference){#turnBanner:not(:empty){animation:turnIn .14s ease-out}@keyframes turnIn{from{opacity:0;translate:-1em 0}}}
 </style></head><body><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
-<div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
+<div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><div id="classroom" hidden><label for="seatCode">座號／組別代碼</label><input id="seatCode" maxlength="12" autocomplete="off" placeholder="例如 05 或 A2"><p>此班級版會將作答及進度傳給老師。請使用代碼，勿填姓名。</p></div><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
 <div id="playGuide" class="panel hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="card">
   <h2 id="guideTitle">戰棋怎麼玩？</h2>
   <p>點選一位彩色的我方角色，再點藍色格子移動。</p>
@@ -15,7 +15,7 @@
   <button type="button" id="enterBattle">我知道了，開始第一關</button>
 </section></div>
 <div class="panel hidden" id="quiz"><section class="card"><div class="small" id="qhead"></div><h2 id="question"></h2><div id="options"></div><div class="feedback" id="qfeedback"></div><button id="continue" class="hidden">繼續</button></section></div>
-<div class="panel hidden" id="summary"><section class="card"><h2 id="sumTitle"></h2><div id="sumBody" class="feedback"></div><button id="again" style="width:100%">再玩一次</button></section></div>
+<div class="panel hidden" id="summary"><section class="card"><h2 id="sumTitle"></h2><div id="sumBody" class="feedback"></div><p id="saveStatus" role="status"></p><button id="retryScore" hidden>重試傳送成績</button><button id="again" style="width:100%">再玩一次</button></section></div>
 <script>
 const BANK=[{"form":"A","prePick":true,"stage":1,"unit":"牛奶村莊｜惜食減量","q":"喝鮮奶時，想減少剩奶，哪個做法最好？","options":["按需要取用並喝完","多拿一盒以防不夠","喝不完倒進水槽","把未喝完的奶留在桌上"],"answer":0,"exp":"依需要取用能減少食物浪費。","hint":"想想哪個方法能避免多拿與丟棄。","objective":"O1｜惜食減量","level":"易"},
 {"form":"A","prePick":true,"stage":1,"unit":"牛奶村莊｜惜食減量","q":"班上訂鮮奶前，怎麼做較能避免浪費？","options":["先統計需要的人數","每人固定多訂一盒","只看昨天剩幾盒","先訂很多再丟掉剩下的"],"answer":0,"exp":"先確認需求能避免過量訂購。","hint":"先了解大家實際需要多少。","objective":"O1｜惜食減量","level":"中"},
@@ -119,10 +119,10 @@ el('enterBattle').onclick = () => {
   beginStage(0);
 };
 function startPre(){phase='test';quizList=shuffle(BANK.map((q,i)=>q.assessment==='A'?i:-1).filter(i=>i>=0));qIndex=0;showTestQuestion()}
-function showTestQuestion(){if(qIndex>=quizList.length){preScore=Math.round(quizList.reduce((s,idx)=>s+(BANK[idx]._correct?1:0),0)*100/quizList.length);el('quiz').classList.add('hidden');phase='guide';el('playGuide').classList.remove('hidden');el('enterBattle').focus();return}const q=BANK[quizList[qIndex]];showQuestion(q,'pre',qIndex+1,quizList.length)}
-function showQuestion(q,source,n,total){qSource=source;qAnswer=false;const modal=el('quiz');modal.classList.remove('hidden');el('qhead').textContent=(source==='pre'?'前測':source==='post'?'後測':'戰鬥題')+'｜第 '+n+'／'+total+' 題｜'+q.unit+'｜'+q.level+'｜'+q.objective;el('question').textContent=q.q;el('qfeedback').textContent='';el('continue').classList.add('hidden');const host=el('options');host.innerHTML='';shuffle(q.options.map((text,index)=>({text,index}))).forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>answerQuestion(q,o.index,b);host.appendChild(b)})}
+function showTestQuestion(){if(qIndex>=quizList.length){preScore=Math.round(quizList.reduce((s,idx)=>s+(BANK[idx]._correct?1:0),0)*100/quizList.length);el('quiz').classList.add('hidden');phase='guide';classScores.preDone();el('playGuide').classList.remove('hidden');el('enterBattle').focus();return}const q=BANK[quizList[qIndex]];showQuestion(q,'pre',qIndex+1,quizList.length)}
+function showQuestion(q,source,n,total){classScores.questionShown();qSource=source;qAnswer=false;const modal=el('quiz');modal.classList.remove('hidden');el('qhead').textContent=(source==='pre'?'前測':source==='post'?'後測':'戰鬥題')+'｜第 '+n+'／'+total+' 題｜'+q.unit+'｜'+q.level+'｜'+q.objective;el('question').textContent=q.q;el('qfeedback').textContent='';el('continue').classList.add('hidden');const host=el('options');host.innerHTML='';shuffle(q.options.map((text,index)=>({text,index}))).forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>answerQuestion(q,o.index,b);host.appendChild(b)})}
 function answerQuestion(q,index,button){[...el('options').children].forEach(b=>b.disabled=true);const ok=index===q.answer;qAnswer=ok;el('continue').classList.remove('hidden');if(qSource==='pre'||qSource==='post'){if(!ok)wrong.push({q:q.q,exp:q.exp,objective:q.objective});el('qfeedback').textContent=ok?'答對了！線索已記下。':'提示：'+q.hint+'\n先記下這個線索，測驗繼續。';BANK[quizList[qIndex]]._correct=ok;return}if(ok){const guided=guidanceReady;score+=(100+combo*20)*(guided?2:1);if(guided){coins+=2;guidanceReady=false}combo++;if(q.stage===2)water=Math.min(100,water+4);if(q.stage===3)vent=Math.min(100,vent+4);if(q.stage===5)coins+=2;el('qfeedback').textContent='答對了！'+battleQuestion.name+'已被淨化。'+(guided?'引導光環生效，得分加倍、額外獲得 2 枚金幣。':'')+'\n'+q.exp}else{wrong.push({q:q.q,exp:q.exp,objective:q.objective});score=Math.max(0,score-20);combo=0;lives--;odor=Math.min(10,odor+1);battleQuestion.hp=Math.max(1,Math.ceil(Math.ceil(battleQuestion.max*.45)/(battleQuestion.purified?2:1)));const recovery=battleQuestion.purified?'淨化生效，敵人回血量減半':'敵人恢復體力';battleQuestion.purified=false;el('qfeedback').textContent='提示：'+q.hint+'\n'+recovery+'，臭氣值 +1，生命 -1。請再試一次。';}paint()}
-el('continue').onclick=()=>{if(qSource==='pre'){qIndex++;showTestQuestion();return}if(qSource==='post'){qIndex++;showPostQuestion();return}if(!qAnswer){if(lives<=0){el('quiz').classList.add('hidden');finishGame(false);return}const q=BANK[quizList[qIndex]];el('options').innerHTML='';shuffle(q.options.map((text,index)=>({text,index}))).forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>answerQuestion(q,o.index,b);el('options').appendChild(b)});el('qfeedback').textContent='再讀一次提示，選擇你認為最合適的做法。';el('continue').classList.add('hidden');return}el('quiz').classList.add('hidden');units=units.filter(u=>u!==battleQuestion);battleQuestion=null;selected=null;moveCells=[];attackCells=[];if(enemyNo<3){spawnEnemy();setHint('新的危機怪出現！選擇角色移動並攻擊。')}else if(!units.some(u=>u.team==='e')){bag.push(STAGES[si].item);coins+=5;setHint('區域完成！獲得「'+STAGES[si].item+'」。');phase='transition';announceTurn('我方回合結束｜區域完成').then(()=>{if(si<4)beginStage(si+1);else startPost()});return}phase='battle';advanceAfterAction()};
+el('continue').onclick=()=>{if(qSource==='pre'){qIndex++;showTestQuestion();return}if(qSource==='post'){qIndex++;showPostQuestion();return}if(!qAnswer){if(lives<=0){el('quiz').classList.add('hidden');finishGame(false);return}const q=BANK[quizList[qIndex]];classScores.questionShown();el('options').innerHTML='';shuffle(q.options.map((text,index)=>({text,index}))).forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>answerQuestion(q,o.index,b);el('options').appendChild(b)});el('qfeedback').textContent='再讀一次提示，選擇你認為最合適的做法。';el('continue').classList.add('hidden');return}el('quiz').classList.add('hidden');units=units.filter(u=>u!==battleQuestion);battleQuestion=null;selected=null;moveCells=[];attackCells=[];if(enemyNo<3){spawnEnemy();setHint('新的危機怪出現！選擇角色移動並攻擊。')}else if(!units.some(u=>u.team==='e')){classScores.clearStage();bag.push(STAGES[si].item);coins+=5;setHint('區域完成！獲得「'+STAGES[si].item+'」。');phase='transition';announceTurn('我方回合結束｜區域完成').then(()=>{if(si<4)beginStage(si+1);else startPost()});return}phase='battle';advanceAfterAction()};
 let battleDeck = [];
 function stageQuestions(stage) {
   const pool = BANK.map((q, index) => q.stage === stage ? index : -1).filter(index => index >= 0);
@@ -131,11 +131,11 @@ function stageQuestions(stage) {
   if (featured !== undefined) deck.push(featured);
   return deck;
 }
-async function beginStage(i){guidanceReady=false;si=i;battleDeck=stageQuestions(i+1);turn=1;enemyNo=0;selected=null;moveCells=[];attackCells=[];makeUnits();phase='transition';setHint('區域目標：'+STAGES[i].intro+' 點角色開始行動。');paint();await announceTurn('第 1 回合｜我方回合開始');phase='battle';paint()}
-function startPost(){phase='test';quizList=shuffle(BANK.map((q,i)=>q.assessment==='B'?i:-1).filter(i=>i>=0));qIndex=0;showPostQuestion()}
+async function beginStage(i){classScores.enter(i);guidanceReady=false;si=i;battleDeck=stageQuestions(i+1);turn=1;enemyNo=0;selected=null;moveCells=[];attackCells=[];makeUnits();phase='transition';setHint('區域目標：'+STAGES[i].intro+' 點角色開始行動。');paint();await announceTurn('第 1 回合｜我方回合開始');phase='battle';paint()}
+function startPost(){classScores.postStart();phase='test';quizList=shuffle(BANK.map((q,i)=>q.assessment==='B'?i:-1).filter(i=>i>=0));qIndex=0;showPostQuestion()}
 function showPostQuestion(){if(qIndex>=quizList.length){postScore=Math.round(quizList.reduce((s,idx)=>s+(BANK[idx]._postCorrect?1:0),0)*100/quizList.length);el('quiz').classList.add('hidden');finishGame(true);return}const q=BANK[quizList[qIndex]];showQuestion(q,'post',qIndex+1,quizList.length)}
-function finishGame(won){phase='summary';el('summary').classList.remove('hidden');el('sumTitle').textContent=won?'牛奶盒永續守護者！':'任務暫停，整理線索再出發';el('sumBody').textContent='前測 '+preScore+'／100　後測 '+postScore+'／100\n戰棋得分 '+score+'　連擊 '+combo+'　剩餘生命 '+lives+'\n通風值 '+vent+'　節水值 '+water+'　永續金幣 '+coins+'　臭氣值 '+odor+'\n道具：'+(bag.join('、')||'無')+'\n\n錯題與解析：\n'+(wrong.length?wrong.map((x,i)=>(i+1)+'. '+x.q+'\n'+x.objective+'｜'+x.exp).join('\n\n'):'沒有錯題，太棒了！');draw()}
-function answerQuestion(q,index,button){[...el('options').children].forEach(b=>b.disabled=true);const ok=index===q.answer;qAnswer=ok;el('continue').classList.remove('hidden');if(qSource==='pre'||qSource==='post'){if(!ok)wrong.push({q:q.q,exp:q.exp,objective:q.objective});el('qfeedback').textContent=ok?'答對了！線索已記下。':'提示：'+q.hint+'\n先記下這個線索，測驗繼續。';if(qSource==='pre')BANK[quizList[qIndex]]._correct=ok;else BANK[quizList[qIndex]]._postCorrect=ok;return}if(ok){const guided=guidanceReady;score+=(100+combo*20)*(guided?2:1);if(guided){coins+=2;guidanceReady=false}combo++;if(q.stage===2)water=Math.min(100,water+4);if(q.stage===3)vent=Math.min(100,vent+4);if(q.stage===5)coins+=2;el('qfeedback').textContent='答對了！'+battleQuestion.name+'已被淨化。'+(guided?'引導光環生效，得分加倍、額外獲得 2 枚金幣。':'')+'\n'+q.exp}else{score=Math.max(0,score-20);combo=0;lives--;odor=Math.min(10,odor+1);battleQuestion.hp=Math.max(1,Math.ceil(Math.ceil(battleQuestion.max*.45)/(battleQuestion.purified?2:1)));const recovery=battleQuestion.purified?'淨化生效，敵人回血量減半':'敵人恢復體力';battleQuestion.purified=false;el('qfeedback').textContent='提示：'+q.hint+'\n'+recovery+'，臭氣值 +1，生命 -1。請再試一次。';}paint()}
+function finishGame(won){classScores.finish(won);phase='summary';el('summary').classList.remove('hidden');el('sumTitle').textContent=won?'牛奶盒永續守護者！':'任務暫停，整理線索再出發';el('sumBody').textContent='前測 '+preScore+'／100　後測 '+postScore+'／100\n戰棋得分 '+score+'　連擊 '+combo+'　剩餘生命 '+lives+'\n通風值 '+vent+'　節水值 '+water+'　永續金幣 '+coins+'　臭氣值 '+odor+'\n道具：'+(bag.join('、')||'無')+'\n\n錯題與解析：\n'+(wrong.length?wrong.map((x,i)=>(i+1)+'. '+x.q+'\n'+x.objective+'｜'+x.exp).join('\n\n'):'沒有錯題，太棒了！');draw()}
+function answerQuestion(q,index,button){[...el('options').children].forEach(b=>b.disabled=true);classScores.answer(q,index,qSource);const ok=index===q.answer;qAnswer=ok;el('continue').classList.remove('hidden');if(qSource==='pre'||qSource==='post'){if(!ok)wrong.push({q:q.q,exp:q.exp,objective:q.objective});el('qfeedback').textContent=ok?'答對了！線索已記下。':'提示：'+q.hint+'\n先記下這個線索，測驗繼續。';if(qSource==='pre')BANK[quizList[qIndex]]._correct=ok;else BANK[quizList[qIndex]]._postCorrect=ok;return}if(ok){const guided=guidanceReady;score+=(100+combo*20)*(guided?2:1);if(guided){coins+=2;guidanceReady=false}combo++;if(q.stage===2)water=Math.min(100,water+4);if(q.stage===3)vent=Math.min(100,vent+4);if(q.stage===5)coins+=2;el('qfeedback').textContent='答對了！'+battleQuestion.name+'已被淨化。'+(guided?'引導光環生效，得分加倍、額外獲得 2 枚金幣。':'')+'\n'+q.exp}else{score=Math.max(0,score-20);combo=0;lives--;odor=Math.min(10,odor+1);battleQuestion.hp=Math.max(1,Math.ceil(Math.ceil(battleQuestion.max*.45)/(battleQuestion.purified?2:1)));const recovery=battleQuestion.purified?'淨化生效，敵人回血量減半':'敵人恢復體力';battleQuestion.purified=false;el('qfeedback').textContent='提示：'+q.hint+'\n'+recovery+'，臭氣值 +1，生命 -1。請再試一次。';}paint()}
 function startBattleQuiz(enemy) {
   phase = 'quiz';
   battleQuestion = enemy;
@@ -187,5 +187,85 @@ function applyTacticalSkill(caster) {
 function useSkill(){if(!selected||selected.team!=='p'||selected.acted||phase!=='battle')return;const hero=HEROES.find(h=>h.id===selected.id);hero.fn();applyTacticalSkill(selected);selected.acted=true;setHint(skillDetails[hero.id]+'（本回合行動已使用）');advanceAfterAction()}
 function showToast(t){const x=el('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1100)}
 cvs.addEventListener('click',e=>{const r=cvs.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*W/r.width),y=Math.floor((e.clientY-r.top)*H/r.height);chooseCell(x,y)});el('skill').onclick=useSkill;el('wait').onclick=()=>{if(selected&&selected.team==='p'){selected.acted=true;selected=null;moveCells=[];attackCells=[];setHint('角色待機完成。');advanceAfterAction()}};el('cancel').onclick=()=>{if(phase==='enemy'||phase==='transition')return;selected=null;moveCells=[];attackCells=[];setHint('已取消選擇。');paint()};
-el('startBtn').onclick=()=>{const n=el('playerName').value.trim(),bad=['幹','操','婊','屌','雞巴','性器','性交','fuck','shit','bitch','sex'];if(!/^[\p{Script=Han}A-Za-z0-9]{1,10}$/u.test(n)||bad.some(w=>n.toLowerCase().includes(w))){el('startError').textContent='請輸入合宜的 1–10 字名稱。';return}player=n;bag=[];score=0;combo=0;lives=6;odor=0;water=25;vent=35;coins=0;wrong=[];preScore=postScore=0;BANK.forEach(q=>{delete q._correct;delete q._postCorrect});el('start').classList.add('hidden');startPre()};el('again').onclick=()=>{el('summary').classList.add('hidden');el('start').classList.remove('hidden')};roleSetup();paint();
+el('startBtn').onclick=()=>{const n=el('playerName').value.trim(),bad=['幹','操','婊','屌','雞巴','性器','性交','fuck','shit','bitch','sex'];if(!/^[\p{Script=Han}A-Za-z0-9]{1,10}$/u.test(n)||bad.some(w=>n.toLowerCase().includes(w))){el('startError').textContent='請輸入合宜的 1–10 字名稱。';return}if(!classScores.start())return;player=n;bag=[];score=0;combo=0;lives=6;odor=0;water=25;vent=35;coins=0;wrong=[];preScore=postScore=0;BANK.forEach(q=>{delete q._correct;delete q._postCorrect});el('start').classList.add('hidden');startPre()};el('again').onclick=()=>{el('summary').classList.add('hidden');el('start').classList.remove('hidden')};roleSetup();paint();
+// 成績紀錄只在老師部署的 Apps Script 班級版啟用。
+const classScores = (() => {
+  const bridge = window.google?.script?.run;
+  if (!bridge) return { start:()=>true, questionShown(){}, answer(){}, enter(){}, clearStage(){}, preDone(){}, postStart(){}, finish(){} };
+  el('classroom').hidden = false;
+  const cache = 'milk-score-pending-v1';
+  const pending = new Map();
+  let run, started, shown, stageStarted, sending = false, retryTimer;
+  try {
+    for (const item of JSON.parse(sessionStorage.getItem(cache) || '[]')) pending.set(item.id,item);
+  } catch {}
+  function persist() {
+    try { sessionStorage.setItem(cache,JSON.stringify([...pending.values()])); } catch {}
+  }
+  function notice(text,retry=false) {
+    el('saveStatus').textContent=text;
+    el('retryScore').hidden=!retry;
+  }
+  function flush() {
+    if (sending || !pending.size) return;
+    const item=pending.values().next().value;
+    sending=true;
+    bridge.withSuccessHandler(() => {
+      sending=false;
+      if (pending.get(item.id)?.revision===item.revision) pending.delete(item.id);
+      persist();
+      if (pending.size) flush(); else notice('老師的試算表已收到最新進度。');
+    }).withFailureHandler(() => {
+      sending=false;
+      notice('成績尚未送達，請保持頁面開啟並重試。',true);
+      clearTimeout(retryTimer);
+      retryTimer=setTimeout(flush,15000);
+    }).saveProgress(item);
+  }
+  function checkpoint() {
+    if (!run) return;
+    run.seconds=Math.max(0,Math.round((Date.now()-started)/1000));
+    run.score=score;
+    run.lifeUsed=6-lives;
+    run.revision++;
+    pending.set(run.id,JSON.parse(JSON.stringify(run)));
+    persist();
+    notice('正在傳送班級進度…');
+    flush();
+  }
+  function unfinished(){return run?.status==='進行中'}
+  el('retryScore').onclick=flush;
+  window.addEventListener('online',flush);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && unfinished()) checkpoint()});
+  window.addEventListener('pagehide',()=>{if(unfinished()){run.status='離開頁面';checkpoint()}});
+  window.addEventListener('pageshow',e=>{if(e.persisted && run?.status==='離開頁面'){run.status='進行中';checkpoint()}});
+  setInterval(()=>{if(unfinished() && !document.hidden)checkpoint()},60000);
+  flush();
+  return {
+    start(){
+      const seat=el('seatCode').value.trim();
+      if(!/^[\p{Script=Han}A-Za-z0-9_-]{1,12}$/u.test(seat)){
+        el('startError').textContent='請填寫老師指定的座號或組別代碼。';el('seatCode').focus();return false;
+      }
+      started=Date.now();
+      run={id:crypto.randomUUID(),seat,role:leader.name,revision:0,status:'進行中',where:'前測',pre:null,post:null,answers:[],stages:[]};
+      queueMicrotask(checkpoint);
+      return true;
+    },
+    questionShown(){shown=Date.now()},
+    answer(q,index,source){
+      const label={pre:'前測',post:'後測',battle:'戰鬥題'}[source];
+      run.answers.push({item:BANK.indexOf(q)+1,section:label,objective:q.objective,question:q.q,
+        choice:q.options[index],correct:index===q.answer,seconds:Math.max(0,(Date.now()-shown)/1000),
+        misconception:index===q.answer?'':q.objective+'｜'+q.options[index]});
+      queueMicrotask(checkpoint);
+    },
+    preDone(){run.pre=preScore;run.where='遊玩說明';checkpoint()},
+    enter(i){run.where=STAGES[i].name;stageStarted=Date.now();checkpoint()},
+    clearStage(){run.stages.push({name:run.where,seconds:Math.round((Date.now()-stageStarted)/1000)});queueMicrotask(checkpoint)},
+    postStart(){run.where='後測';checkpoint()},
+    finish(won){run.status=won?'已通關':'挑戰失敗';if(won){run.post=postScore;run.where='結算'}checkpoint()}
+  };
+})();
+
 </script></body></html>
