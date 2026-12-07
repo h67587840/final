@@ -2,9 +2,19 @@
 const GAME_REV = '5f65eb380d904fa476db9b66f43ea6570afd791a';
 const SUMMARY = ['遊玩編號','進度版次','時間戳記（最後收到）','座號／組別','職業','狀態','前測總分（100）','後測總分（100）','遊戲得分','生命值消耗','總遊玩秒數','最後所在階段','中途離開階段','已通關數','通關區域與秒數'];
 const ITEMS = ['遊玩編號','本局作答次序','座號／組別','階段','題號','學習目標','題目','選擇的選項','答對','作答秒數','錯誤選項對應的可能迷思'];
+const ANALYSIS = ['遊玩編號','座號／組別','前測（100）','後測（100）','進步分數','戰棋得分','總遊玩秒數'];
+
+function completed_(status, stages, pre, post) {
+  return status === '已通關' && stages === 5 && integer_(pre,0,100) && integer_(post,0,100);
+}
+
+function recordAnalysis_(sheet, id, seat, pre, post, score, seconds) {
+  const found = rows_(sheet,id)[0];
+  const row = found ? found.getRow() : sheet.getLastRow()+1;
+  sheet.getRange(row,1,1,ANALYSIS.length).setValues([[id,cell_(seat),pre,post,post-pre,score,seconds]]);
+}
 
 function setupClassroom() {
-  if (PropertiesService.getScriptProperties().getProperty('BOOK')) return;
   const book = SpreadsheetApp.getActiveSpreadsheet();
   if (!book) throw Error('請從成績試算表的「擴充功能」開啟 Apps Script。');
   for (const [name,heads] of [['遊玩總表',SUMMARY],['逐題紀錄',ITEMS]]) {
@@ -15,6 +25,23 @@ function setupClassroom() {
     first.setValues([heads]).setFontWeight('bold');
     s.setFrozenRows(1);
     s.getRange(name==='遊玩總表'?'D:D':'C:C').setNumberFormat('@');
+  }
+  const summary = book.getSheetByName('遊玩總表');
+  summary.getRange('P1').setValue('首次收到時間');
+  let analysis = book.getSheetByName('完成場次分析');
+  if (!analysis) {
+    analysis = book.insertSheet('完成場次分析');
+    analysis.getRange(1,1,1,ANALYSIS.length).setValues([ANALYSIS]).setFontWeight('bold');
+    analysis.getRange('B:B').setNumberFormat('@');
+    analysis.getRange('I1:L1').setValues([['完成場次','平均前測','平均後測','平均進步分數']]);
+    analysis.getRange('I2:L2').setFormulas([['=COUNT(C2:C)','=IFERROR(AVERAGE(C2:C),"")','=IFERROR(AVERAGE(D2:D),"")','=IFERROR(AVERAGE(E2:E),"")']]);
+    analysis.setFrozenRows(1);
+  }
+  if (summary.getLastRow()>1) {
+    const data=summary.getRange(2,1,summary.getLastRow()-1,SUMMARY.length).getValues();
+    for (const [id,, ,seat,,status,pre,post,score,,seconds,,,stages] of data) {
+      if (completed_(status,stages,pre,post)) recordAnalysis_(analysis,id,String(seat),pre,post,score,seconds);
+    }
   }
   PropertiesService.getScriptProperties().setProperty('BOOK',book.getId());
 }
@@ -59,6 +86,10 @@ function saveProgress(r){
     const added=r.answers.slice(count).map((a,i)=>[r.id,count+i+1,seat,a.section,a.item,cell_(a.objective),
       cell_(a.question),cell_(a.choice),a.correct,a.seconds,cell_(a.misconception)]);
     if(added.length)detail.getRange(detail.getLastRow()+1,1,added.length,ITEMS.length).setValues(added);
+    if (!found) summary.getRange(row,16).setValue(new Date());
+    if (completed_(r.status,r.stages.length,r.pre,r.post)) {
+      recordAnalysis_(book.getSheetByName('完成場次分析'),r.id,r.seat,r.pre,r.post,r.score,r.seconds);
+    }
     summary.getRange(row,1,1,SUMMARY.length).setValues([[r.id,r.revision,new Date(),seat,cell_(r.role),r.status,
       r.pre??'',r.post??'',r.score,r.lifeUsed,r.seconds,cell_(r.where),r.status==='離開頁面'?cell_(r.where):'',
       r.stages.length,cell_(r.stages.map(s=>s.name+' '+s.seconds+' 秒').join('、'))]]);
