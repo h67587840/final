@@ -208,7 +208,16 @@ el('startBtn').onclick=()=>{const n=el('playerName').value.trim(),bad=['幹','�
 // 成績紀錄只在老師部署的 Apps Script 班級版啟用。
 const classScores = (() => {
   const bridge = window.google?.script?.run;
-  if (!bridge) return { start:()=>true, questionShown(){}, answer(){}, enter(){}, clearStage(){}, preDone(){}, postStart(){}, finish(){} };
+  if (!bridge) {
+    const practiceNotice = document.createElement('p');
+    practiceNotice.className = 'small';
+    practiceNotice.textContent = '自由練習｜成績只在本次結算畫面顯示。要交成績，請從老師提供的班級網址進入，並填寫座號或組別。';
+    el('classroom').before(practiceNotice);
+    return {
+      start:()=>true, questionShown(){}, answer(){}, enter(){}, clearStage(){}, preDone(){}, postStart(){},
+      finish(){el('saveStatus').textContent='這是自由練習，本局未送到老師的試算表。需要留存本次成績，請在離開前截圖。'}
+    };
+  }
   el('classroom').hidden = false;
   const cache = 'milk-score-pending-v1';
   const pending = new Map();
