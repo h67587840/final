@@ -294,4 +294,14 @@ const classScores = (() => {
   };
 })();
 
+if (location.hostname === 'h67587840.github.io') {
+  const classroomUrl = 'https://script.google.com/macros/s/AKfycbw2E3pR9Uc64PzniqFm8zHQpY-digwRWAWLmdq50FkBE99kMrgmoKJpSDGCk28Atx1x/exec';
+  const link = document.createElement('a');
+  link.href = classroomUrl;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = '開啟遊戲並記錄學習進度';
+  document.querySelector('#start .card').replaceChildren(link);
+  if (window.top === window.self) location.replace(classroomUrl);
+}
 </script></body></html>
