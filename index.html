@@ -4,14 +4,24 @@
 #playGuide button{width:100%}#turnBanner{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;box-sizing:border-box;width:max-content;max-width:94vw;padding:.65em 1.2em;border:2px solid #fff4d2;border-radius:12px;background:#194d3c;color:white;text-align:center;font-size:clamp(18px,3vw,32px);font-weight:700;box-shadow:0 4px 20px #0006;pointer-events:none}
 #turnBanner:empty{display:none}#turnBanner.enemy{background:#743d32}
 @media(prefers-reduced-motion:no-preference){#turnBanner:not(:empty){animation:turnIn .14s ease-out}@keyframes turnIn{from{opacity:0;translate:-1em 0}}}
-</style></head><body><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
+#gameCover{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#16382e}
+#openGame{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:8px;padding:0 0 max(12px,env(safe-area-inset-bottom));border-radius:0;background:transparent;color:#fff4d2}
+#openGame img{width:100%;height:100%;object-fit:contain}
+#openGame span{font-size:clamp(16px,2vw,22px)}
+.designPoster{display:block;width:100%;height:auto;margin:10px 0 18px}</style></head><body><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
 <div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><div id="classroom" hidden><label for="seatCode">座號／組別代碼</label><input id="seatCode" maxlength="12" autocomplete="off" placeholder="例如 05 或 A2"><p>此班級版會將作答及進度傳給老師。請使用代碼，勿填姓名。</p></div><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
+<dialog id="gameCover" aria-label="牛奶盒綠色戰線：永續循環大作戰">
+  <button type="button" id="openGame" autofocus><img src="assets/adventure-cover.png" alt="牛奶盒綠色戰線：永續循環大作戰"><span>點一下畫面或按任意鍵開始</span></button>
+</dialog>
 <div id="playGuide" class="panel hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="card">
-  <h2 id="guideTitle">戰棋怎麼玩？</h2>
+  <h2 id="guideTitle" tabindex="-1">戰棋怎麼玩？</h2>
   <p>點選一位彩色的我方角色，再點藍色格子移動。</p>
   <p>想攻擊，就點攻擊範圍內的敵人；想使用技能，就點「職業技能」。</p>
   <p><strong>如果只想移動，走到目的地後就按「待機」，結束這位角色的行動。</strong>想留在原地，也可以選好角色後直接按「待機」。</p>
   <p>完成行動的角色會變灰。當所有隊員都變灰，就會自動輪到敵方。</p>
+  <h3>教學設計理念</h3>
+  <p>喝完鮮奶，盒子要怎麼處理才不容易發臭、發霉？從這個校園問題出發，你會在五個區域練習惜食、節水清洗、通風晾乾與分類回收，再用自然課學到的知識解釋自己的選擇。</p>
+  <a href="assets/learning-design.png" target="_blank" rel="noopener" aria-label="開啟教學設計理念大圖"><img class="designPoster" src="assets/learning-design.png" alt="STEAM × DDMT 教學設計，結合微生物與食品保存、空氣的組成與反應、酸鹼性質與中和，以及永續發展目標 6、11、12、13。"></a>
   <button type="button" id="enterBattle">我知道了，開始第一關</button>
 </section></div>
 <div class="panel hidden" id="quiz"><section class="card"><div class="small" id="qhead"></div><h2 id="question"></h2><div id="options"></div><div class="feedback" id="qfeedback"></div><button id="continue" class="hidden">繼續</button></section></div>
@@ -134,7 +144,7 @@ el('enterBattle').onclick = () => {
   beginStage(0);
 };
 function startPre(){phase='test';quizList=shuffle(BANK.map((q,i)=>q.assessment==='A'?i:-1).filter(i=>i>=0));qIndex=0;showTestQuestion()}
-function showTestQuestion(){if(qIndex>=quizList.length){preScore=Math.round(quizList.reduce((s,idx)=>s+(BANK[idx]._correct?1:0),0)*100/quizList.length);el('quiz').classList.add('hidden');phase='guide';classScores.preDone();el('playGuide').classList.remove('hidden');el('enterBattle').focus();return}const q=BANK[quizList[qIndex]];showQuestion(q,'pre',qIndex+1,quizList.length)}
+function showTestQuestion(){if(qIndex>=quizList.length){preScore=Math.round(quizList.reduce((s,idx)=>s+(BANK[idx]._correct?1:0),0)*100/quizList.length);el('quiz').classList.add('hidden');phase='guide';classScores.preDone();el('playGuide').classList.remove('hidden');el('guideTitle').focus();return}const q=BANK[quizList[qIndex]];showQuestion(q,'pre',qIndex+1,quizList.length)}
 function showQuestion(q,source,n,total){classScores.questionShown();qSource=source;qAnswer=false;const modal=el('quiz');modal.classList.remove('hidden');el('qhead').textContent=(source==='pre'?'前測':source==='post'?'後測':'戰鬥題')+'｜第 '+n+'／'+total+' 題｜'+q.unit+'｜'+q.level+'｜'+q.objective;el('question').textContent=q.q;el('qfeedback').textContent='';el('continue').classList.add('hidden');const host=el('options');host.innerHTML='';shuffle(q.options.map((text,index)=>({text,index}))).forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>answerQuestion(q,o.index,b);host.appendChild(b)})}
 function answerQuestion(q,index,button){[...el('options').children].forEach(b=>b.disabled=true);const ok=index===q.answer;qAnswer=ok;el('continue').classList.remove('hidden');if(qSource==='pre'||qSource==='post'){if(!ok)wrong.push({q:q.q,exp:q.exp,objective:q.objective});el('qfeedback').textContent=ok?'答對了！線索已記下。':'提示：'+q.hint+'\n先記下這個線索，測驗繼續。';BANK[quizList[qIndex]]._correct=ok;return}if(ok){const guided=guidanceReady;score+=(100+combo*20)*(guided?2:1);if(guided){coins+=2;guidanceReady=false}combo++;if(q.stage===2)water=Math.min(100,water+4);if(q.stage===3)vent=Math.min(100,vent+4);if(q.stage===5)coins+=2;el('qfeedback').textContent='答對了！'+battleQuestion.name+'已被淨化。'+(guided?'引導光環生效，得分加倍、額外獲得 2 枚金幣。':'')+'\n'+q.exp}else{wrong.push({q:q.q,exp:q.exp,objective:q.objective});score=Math.max(0,score-20);combo=0;lives--;odor=Math.min(10,odor+1);battleQuestion.hp=Math.max(1,Math.ceil(Math.ceil(battleQuestion.max*.45)/(battleQuestion.purified?2:1)));const recovery=battleQuestion.purified?'淨化生效，敵人回血量減半':'敵人恢復體力';battleQuestion.purified=false;el('qfeedback').textContent='提示：'+q.hint+'\n'+recovery+'，臭氣值 +1，生命 -1。請再試一次。';}paint()}
 el('continue').onclick=()=>{if(qSource==='pre'){qIndex++;showTestQuestion();return}if(qSource==='post'){qIndex++;showPostQuestion();return}if(!qAnswer){if(lives<=0){el('quiz').classList.add('hidden');finishGame(false);return}const q=BANK[quizList[qIndex]];classScores.questionShown();el('options').innerHTML='';shuffle(q.options.map((text,index)=>({text,index}))).forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>answerQuestion(q,o.index,b);el('options').appendChild(b)});el('qfeedback').textContent='再讀一次提示，選擇你認為最合適的做法。';el('continue').classList.add('hidden');return}el('quiz').classList.add('hidden');units=units.filter(u=>u!==battleQuestion);battleQuestion=null;selected=null;moveCells=[];attackCells=[];if(enemyNo<3){spawnEnemy();setHint('新的危機怪出現！選擇角色移動並攻擊。')}else if(!units.some(u=>u.team==='e')){classScores.clearStage();bag.push(STAGES[si].item);coins+=5;setHint('區域完成！獲得「'+STAGES[si].item+'」。');phase='transition';announceTurn('我方回合結束｜區域完成').then(()=>{if(si<4)beginStage(si+1);else startPost()});return}phase='battle';advanceAfterAction()};
@@ -294,6 +304,18 @@ const classScores = (() => {
   };
 })();
 
+if (location.hostname !== 'h67587840.github.io') {
+  const cover = document.getElementById('gameCover');
+  function openGame(event) {
+    event.preventDefault();
+    cover.removeEventListener('keydown', openGame);
+    cover.close();
+    document.getElementById(window.google?.script?.run ? 'seatCode' : 'playerName').focus();
+  }
+  cover.addEventListener('keydown', openGame);
+  document.getElementById('openGame').addEventListener('click', openGame, {once:true});
+  cover.showModal();
+}
 if (location.hostname === 'h67587840.github.io') {
   const classroomUrl = 'https://script.google.com/macros/s/AKfycbw2E3pR9Uc64PzniqFm8zHQpY-digwRWAWLmdq50FkBE99kMrgmoKJpSDGCk28Atx1x/exec';
   const link = document.createElement('a');
