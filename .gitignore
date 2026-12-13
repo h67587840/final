@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Keep local classroom exports and deployment credentials out of commits.
+/private-classroom/
+.clasprc.json
+.env
+.env.local
