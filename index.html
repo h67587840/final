@@ -20,9 +20,10 @@
 .duelist output{position:absolute;top:12%;color:#fff4c4;font-weight:900;font-size:clamp(24px,7vmin,80px);text-shadow:0 2px 4px #602912}
 .duelist[data-team="p"]{--lunge:15vw;--recoil:-2vw}
 .duelist[data-team="e"]{--lunge:-15vw;--recoil:2vw}
-.duelist.strike canvas{animation:duel-strike .65s ease-in-out}
+#duel>.combatFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.duelist output,.duelist footer,#duelTitle{position:relative;z-index:1}
+.duelist output{position:absolute}
 .duelist.impact canvas{animation:duel-impact .32s ease-out}
-@keyframes duel-strike{0%,100%{transform:translateX(0)}25%{transform:translateX(var(--recoil))}56%{transform:translateX(var(--lunge)) scale(1.07)}}
 @keyframes duel-impact{35%{transform:translateX(var(--recoil)) rotate(3deg);filter:brightness(1.4)}}
 @media(prefers-reduced-motion:reduce){.duelist.strike canvas,.duelist.impact canvas{animation:none}}
 </style></head><body><dialog id="duel" aria-labelledby="duelTitle"><h2 id="duelTitle"></h2><div class="duelist" data-team="p"><canvas width="128" height="128" aria-hidden="true"></canvas><footer><strong></strong><progress></progress><span></span></footer><output></output></div><div class="duelist" data-team="e"><canvas width="128" height="128" aria-hidden="true"></canvas><footer><strong></strong><progress></progress><span></span></footer><output></output></div></dialog><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
@@ -272,6 +273,134 @@ function setDuelSprite(card,unit){
   if(sprite.naturalWidth)drawSprite();
   else sprite.addEventListener('load',drawSprite,{once:true});
 }
+// All poses use the original 128px coordinates, facing left towards the target.
+const combatMoves={
+  swordsman:['axe','#ffac40',47,79,'M0 53H41L45 75V85L40 101H0Z'],
+  sorcerer:['water','#32dcff',54,75,'M34 32H53L58 54L50 58L54 72H48Z'],
+  archer:['arrow','#8eff94',49,70],
+  knight:['light','#ffdf62',79,72,'M82 43H95V70H78L81 60Z'],
+  goblin:['punch','#baff55',53,69,'M38 73L50 70L54 80L50 89H36Z'],
+  golem:['bounce','#65ffcb',64,99],
+  wolf:['pounce','#ff7354',48,63],
+  bandit_archer:['thrust','#7bf6ff',53,74,'M10 65H47V81H10Z'],
+  boss:['slash','#d097ff',46,72,'M8 48L45 63L40 80L8 65Z']
+};
+function playStrike(source,target,id,hit){
+  const [move,color,hx,hy,outline]=combatMoves[id];
+  const part=outline&&new Path2D(outline);
+  const layer=document.createElement('canvas');
+  layer.className='combatFx';
+  layer.setAttribute('aria-hidden','true');
+  const c=layer.getContext('2d');
+  const ranged=['water','arrow','light'].includes(move);
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+  function line(x,y,u,v,width,ink){
+    c.strokeStyle=ink;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+  }
+  function frame(t){
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    const w=Math.round(duel.clientWidth*dpr),h=Math.round(duel.clientHeight*dpr);
+    if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
+    const a=source.getBoundingClientRect(),b=target.parentElement.getBoundingClientRect();
+    const scale=a.width/128,dir=a.left<b.left?-1:1;
+    if(!scale)return;
+    const end=64-Math.abs(a.left+a.width/2-b.left-b.width/2)/scale+11;
+    c.resetTransform();c.clearRect(0,0,w,h);
+    c.translate((a.left+a.width/2)*dpr,a.top*dpr);
+    c.scale(dir*scale*dpr,scale*dpr);c.translate(-64,0);
+    c.lineCap='round';
+    const wind=smooth(t/.24),swing=smooth((t-.24)/.29),back=smooth((t-.56)/.4);
+    const charge=wind-swing,reach=swing-back;
+    const tip={axe:21,slash:14,punch:32,thrust:6,bounce:37,pounce:23}[move]||64;
+    const jump=move==='bounce'?34:move==='pounce'?20:move==='axe'?9:3;
+    const dx=charge*8+(ranged?-5:end-tip)*reach;
+    const dy=-jump*Math.sin(Math.PI*reach)*(t<.56?1:.48);
+    const tilt=move==='axe'?.14:move==='pounce'?-.12:.07;
+    c.save();c.translate(dx+64,dy+93);
+    c.rotate(tilt*(charge-reach));
+    if(move==='bounce'){
+      const squash=.29*charge+.18*Math.max(0,1-Math.abs(t-.54)*15);
+      c.scale(1+squash,1-squash);
+    }
+    c.translate(-64,-93);
+    if(part){
+      c.save();const body=new Path2D();body.rect(0,0,128,128);body.addPath(part);
+      c.clip(body,'evenodd');c.drawImage(source,0,0);c.restore();
+      c.save();c.translate(hx,hy);
+      if(move==='axe'||move==='slash'){
+        const angle=(move==='axe'?1.55:1.27)*charge-(move==='axe'?.39:.62)*reach;
+        if(t>.29&&t<.62){
+          c.save();c.globalAlpha=clamp((.62-t)*8);
+          for(let i=0;i<3;i++){
+            c.beginPath();c.arc(0,0,32+i*3,Math.PI+angle,Math.PI+angle+1.4*swing);
+            c.strokeStyle=i===1?'white':color;c.lineWidth=i===1?1:3;c.stroke();
+          }
+          c.restore();
+        }
+        c.rotate(angle);
+      }else if(ranged)c.rotate(.36*charge-.55*reach);
+      else c.translate(3*charge-11*reach,move==='punch'?-9*reach:0);
+      c.translate(-hx,-hy);
+      if(move==='punch'||move==='thrust')line(hx+11*reach,hy+7*reach,hx-6,hy+3,move==='punch'?7:3,'#534329');
+      c.clip(part);c.drawImage(source,0,0);c.restore();
+    }else c.drawImage(source,0,0);
+    if(move==='arrow'){
+      const pull=17*wind*(1-smooth((t-.23)/.07));
+      line(39,54,55+pull,70,1,'#fffbe0');line(55+pull,70,44,87,1,'#fffbe0');
+    }
+    c.restore();
+    c.shadowColor=color;c.shadowBlur=7*scale*dpr;
+    if(ranged&&t<.53){
+      const f=clamp((t-.24)/.29);
+      const x0=move==='arrow'?30+17*wind:move==='light'?70:39;
+      const x=(x0+dx)*(1-f)+end*f;
+      const y=70-(move==='arrow'?0:21)*(1-f)-9*Math.sin(Math.PI*f);
+      c.globalAlpha=wind;
+      if(move==='arrow'){
+        line(x,y,x+33,y,2,color);line(x,y,x+5,y-3,2,'white');line(x,y,x+5,y+3,2,'white');
+        for(const s of [-1,1])line(x+26,y,x+33,y+s*4,2,color);
+      }else{
+        for(let i=6;i>=0;i--){
+          c.fillStyle=i?color:'white';c.globalAlpha=wind*(1-i/8);
+          c.beginPath();c.arc(x+i*5*f,y+Math.sin(i+t*25)*i*f,8-i,0,Math.PI*2);c.fill();
+        }
+        if(move==='light'){
+          line(x-13,y,x+13,y,2,'#fffac4');line(x,y-13,x,y+13,2,'white');
+        }
+      }
+    }
+    if(t>=.53&&t<.86){
+      const p=(t-.53)/.33;
+      c.globalAlpha=1-p;
+      if(move==='pounce')for(let i=-1;i<=1;i++)line(end-12+i*6,84,end+11+i*6,52,3,color);
+      for(let i=0;i<12;i++){
+        const r=i*Math.PI/6+t,xx=Math.cos(r),yy=Math.sin(r),k=4+26*p;
+        line(end+xx*k,70+yy*k,end+xx*(k+12),70+yy*(k+12),3*(1-p),i%2?color:'white');
+      }
+    }
+    c.globalAlpha=1;c.shadowBlur=0;
+  }
+  return new Promise(resolve=>{
+    const start=performance.now();
+    let struck=false,request,timer;
+    function contact(){if(!struck){struck=true;hit()}}
+    function finish(){
+      clearTimeout(timer);cancelAnimationFrame(request);
+      layer.remove();source.style.visibility='';contact();resolve();
+    }
+    function tick(now){
+      const t=clamp((now-start)/1120);
+      if(t>=1)return finish();
+      try{frame(t)}catch(error){console.warn(error);return finish()}
+      if(t>=.53)contact();
+      request=requestAnimationFrame(tick);
+    }
+    duel.append(layer);source.style.visibility='hidden';
+    timer=setTimeout(finish,1400);
+    request=requestAnimationFrame(tick);
+  });
+}
 const duel=el('duel');
 duel.addEventListener('cancel',event=>event.preventDefault());
 async function resolveAttack(attacker,defender){
@@ -295,14 +424,15 @@ async function resolveAttack(attacker,defender){
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   duel.showModal();
   try{
-    cardFor(attacker).classList.add('strike');
-    await pause(reduced?80:355);
-    const before=defender.hp;
-    defender.hp=Math.max(0,before-attacker.atk);
-    cardFor(defender).classList.add('impact');
-    cardFor(defender).querySelector('output').textContent='−'+(before-defender.hp);
-    showHp(defender);
-    await pause(reduced?450:650);
+    function hit(){
+      const before=defender.hp;
+      defender.hp=Math.max(0,before-attacker.atk);
+      cardFor(defender).classList.add('impact');
+      cardFor(defender).querySelector('output').textContent='−'+(before-defender.hp);
+      showHp(defender);
+    }
+    if(reduced){await pause(80);hit();await pause(450)}
+    else await playStrike(cardFor(attacker).querySelector('canvas'),cardFor(defender).querySelector('canvas'),attacker.id,hit);
   }finally{duel.close()}
 }
 async function chooseCell(x,y){
