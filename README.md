@@ -4,6 +4,74 @@
 
 [開始遊戲](https://h67587840.github.io/final/)
 
+## 歷代版本紀錄
+
+以下依主分支提交日期整理。同一天的修改合併為一個階段，版本連結可查看當時的完整檔案；展開明細可查看每次修改。
+
+| 日期 | 開發階段 | 主要改動 |
+|---|---|---|
+| 2026-11-26 | [自然科戰棋上線](https://github.com/h67587840/final/tree/e56d7c327f5662dcd914e2cd7a484122e4d67b81) | 從單一網頁擴充為完整專案；手機和平板可在操作區下方答題。 |
+| 2026-12-01 | [角色與自適應棋盤](https://github.com/h67587840/final/tree/7ba88c5b8f74cc6ba897f313ef937f560d3e3b11) | 修復單元及場景選單，套用角色參考圖，保留前測與戰鬥答題時的棋盤畫面。 |
+| 2026-12-02 | [牛奶盒永續戰棋](https://github.com/h67587840/final/tree/507b955f8597e765dc222c0d3bc76db0b9803b92) | 換成五區永續任務；已行動角色變灰、選角才顯示棋格，全員行動後自動換手。 |
+| 2026-12-03 | [測驗分流與正式命名](https://github.com/h67587840/final/tree/e576f8fc4c9cd8ad284af7f0b442fc0f327b110c) | 試玩後將前測從 15 題調回 5 題，後測保留 15 題；前測後先教移動、技能與待機。 |
+| 2026-12-04 | [四職技能](https://github.com/h67587840/final/tree/442416a6b74ff33a8433118a670e5676fd0aabd8) | 四位環保夥伴的技能開始影響回血、移動、淨化或戰鬥獎勵。 |
+| 2026-12-07 | [自然科情境與班級紀錄](https://github.com/h67587840/final/tree/1626d422eb3e1c2545ae8192d94ff695fbb94691) | 把異味、防霉和回收步驟放進戰鬥，加入回合提示；後台區分所有遊玩場次和完成場次。 |
+| 2026-12-08 | [高年級題庫與提示詞公開](https://github.com/h67587840/final/tree/698b5afa41dc9803c9beff7e3ec741af1bbeddbf) | 擴充三個自然科單元的戰鬥題，班級版同步採用；教師可在 GitHub 首頁閱讀提示詞。 |
+| 2026-12-09 | [學生入口與教師評量](https://github.com/h67587840/final/tree/a80299604e2c1f1f0d0cc863efe38f27a136ef65) | 公開遊戲入口導向班級版，教師手冊補上班級紀錄與中英雙語評量工具。 |
+| 2026-12-10 | [插畫封面與教學設計](https://github.com/h67587840/final/tree/bce5e66f6a98810abaee49c9d946b4cbaa4feef2) | 學生從指定封面進入遊戲，可在玩法說明查看教學設計圖；班級部署改用此遊戲版本。 |
+| 2026-12-14 | [成績保護與提示詞網頁](https://github.com/h67587840/final/tree/b3a93024ecbcaba38589c253e8b42fffa6f03c4c) | 後台依固定題庫重算測驗分數並保護結束場次，更新可複製的提示詞與公開網頁。 |
+
+<details><summary>逐次提交明細（44 筆）</summary>
+
+- 2026-11-26 · [c35d990](https://github.com/h67587840/final/commit/c35d99067f23f67e7d741089d692096596e4fbd1) 上傳第一版網頁遊戲
+- 2026-11-26 · [bc6450a](https://github.com/h67587840/final/commit/bc6450ac837c225f7a0308c741eab49f229fca90) 上傳完整戰棋專案
+- 2026-11-26 · [3c88dc4](https://github.com/h67587840/final/commit/3c88dc4a43dc5bb777cd43a46e344e1f89d631c3) 改善手機和平板操作
+- 2026-11-26 · [e56d7c3](https://github.com/h67587840/final/commit/e56d7c327f5662dcd914e2cd7a484122e4d67b81) 將行動版戰鬥題移至操作按鈕下方
+- 2026-12-01 · [0448ec8](https://github.com/h67587840/final/commit/0448ec8ca5c60509d7ead7034484ca3f5bd5093e) 更新自然科戰棋美術與教學素材
+- 2026-12-01 · [db5aa02](https://github.com/h67587840/final/commit/db5aa02495e94ece28538e2e5f7ad16a11f65198) 加入主角表情圖
+- 2026-12-01 · [912a8a9](https://github.com/h67587840/final/commit/912a8a95828a1b6f77bb41e45d712db985aa3ecb) 修復單元與場景選單並加入角色圖
+- 2026-12-01 · [746ffb7](https://github.com/h67587840/final/commit/746ffb78ca8cb21d1e6d6dfa4dd87d4f7e3add70) 修正前測時角色消失
+- 2026-12-01 · [0afc960](https://github.com/h67587840/final/commit/0afc960f3606a1ed4c6f67697db1862b0ed4adad) 答題時保留戰場畫面
+- 2026-12-01 · [7ba88c5](https://github.com/h67587840/final/commit/7ba88c5b8f74cc6ba897f313ef937f560d3e3b11) 採用提供的角色圖並讓棋盤自適應
+- 2026-12-02 · [77941c7](https://github.com/h67587840/final/commit/77941c7891029a513220873f2dbe19f89490c7fc) 將自然科戰棋改為牛奶盒永續主題
+- 2026-12-02 · [6bb7266](https://github.com/h67587840/final/commit/6bb726646e4bc09ddc41017fce555ceab87195c2) 改善棋盤上的角色標示
+- 2026-12-02 · [9982cbb](https://github.com/h67587840/final/commit/9982cbbc8e1c391c9e640da30ff9f6751b25b4f2) 修正敵方回合的結算
+- 2026-12-02 · [de02ec5](https://github.com/h67587840/final/commit/de02ec51877b7b258cc514cb4f1f657da9c5690b) 調整戰鬥答題回饋
+- 2026-12-02 · [07152bb](https://github.com/h67587840/final/commit/07152bb993924d151cfe0e1ed99d47032ab3936e) 以灰色標示已行動角色並更新戰場背景
+- 2026-12-02 · [19ae24e](https://github.com/h67587840/final/commit/19ae24e1c046a318b152207a5ce1bc5df08dd156) 加入戰棋場景插畫
+- 2026-12-02 · [b65e5e2](https://github.com/h67587840/final/commit/b65e5e22cef575367fab7af643d7e737ed7eb3bb) 開局前隱藏尚無意義的可行動人數
+- 2026-12-02 · [a9ef3d5](https://github.com/h67587840/final/commit/a9ef3d51b3c2ec5c643a2d7c9b1a68bca5fc8e08) 點選角色才顯示棋格，並記錄開發歷程
+- 2026-12-02 · [507b955](https://github.com/h67587840/final/commit/507b955f8597e765dc222c0d3bc76db0b9803b92) 最後一位我方角色行動後自動換回合
+- 2026-12-03 · [1b98c2a](https://github.com/h67587840/final/commit/1b98c2a49a9a937d9390c27073165f80e2b711e3) 將前後測暫時擴充為各 15 題
+- 2026-12-03 · [1cc70a6](https://github.com/h67587840/final/commit/1cc70a65475e565d37bb629901cbc6b142bbfee4) 前測調回 5 題，調整戰鬥題發牌以減少重複
+- 2026-12-03 · [7579108](https://github.com/h67587840/final/commit/7579108f88f172676d3cc129132cdaafa3ec80ea) 前測後說明移動、技能與待機
+- 2026-12-03 · [f306a50](https://github.com/h67587840/final/commit/f306a509448dd739ed8288c33682289110a0f021) 修正操作說明出現時機，進入首戰前顯示
+- 2026-12-03 · [90c9f53](https://github.com/h67587840/final/commit/90c9f5308eb40961de0826baaac1827189e2b5fe) 整理提示詞歷程及可重用的遊戲需求
+- 2026-12-03 · [e576f8f](https://github.com/h67587840/final/commit/e576f8fc4c9cd8ad284af7f0b442fc0f327b110c) 正式命名為《牛奶盒綠色戰線：永續循環大作戰》
+- 2026-12-04 · [442416a](https://github.com/h67587840/final/commit/442416a6b74ff33a8433118a670e5676fd0aabd8) 讓四種環保職業的技能實際影響戰局
+- 2026-12-07 · [e0b92b4](https://github.com/h67587840/final/commit/e0b92b4f4c0da412f027e646ce2c3f917c8e6cb3) 將乳盒處理、剩奶異味與發霉原因融入關卡與戰鬥
+- 2026-12-07 · [15818f1](https://github.com/h67587840/final/commit/15818f1c258f6a00e1deb636875b4fe41afc09cd) 在畫面中央顯示回合切換提示
+- 2026-12-07 · [5f65eb3](https://github.com/h67587840/final/commit/5f65eb380d904fa476db9b66f43ea6570afd791a) 串接教師 Apps Script 部署以記錄遊玩進度
+- 2026-12-07 · [b585f9f](https://github.com/h67587840/final/commit/b585f9f8daa22a3bbfa9eb4edc170c9ad246fab5) 加入試算表接收程式與教師設定指南
+- 2026-12-07 · [e7d9c6e](https://github.com/h67587840/final/commit/e7d9c6ef135f3eda60e77bd1f6d804a8edde1cd6) 調整教師一次性初始化函式的操作方式
+- 2026-12-07 · [b71edac](https://github.com/h67587840/final/commit/b71edac840537a1edc70f2dbc3ae51db19fab7e0) 記錄所有已開局場次，僅分析完成場次
+- 2026-12-07 · [1626d42](https://github.com/h67587840/final/commit/1626d422eb3e1c2545ae8192d94ff695fbb94691) 將班級紀錄及分析需求補入提示詞歷程
+- 2026-12-08 · [2df8f34](https://github.com/h67587840/final/commit/2df8f34431ee3daecc5c6ded2e3b7b1da15a268b) 發布可複製的整套遊戲提示詞
+- 2026-12-08 · [c0503e0](https://github.com/h67587840/final/commit/c0503e07673732b601d86de008a522449dc426dd) 在儲存庫首頁直接呈現提示詞歷程
+- 2026-12-08 · [f7a8035](https://github.com/h67587840/final/commit/f7a8035633d80133b14a4acfc0e83bf99bb0f33a) 將高年級自然科題目加入乳盒回收戰鬥
+- 2026-12-08 · [add6f6e](https://github.com/h67587840/final/commit/add6f6e597d3fd8b73295a8745dde385cdaf88a9) 讓班級版使用擴充後的自然科題庫
+- 2026-12-08 · [698b5af](https://github.com/h67587840/final/commit/698b5afa41dc9803c9beff7e3ec741af1bbeddbf) 在自由練習開始與結束時說明成績記錄方式
+- 2026-12-09 · [aef9e57](https://github.com/h67587840/final/commit/aef9e57ebde046ad8edcae65047c5c6b1ebb5f43) 讓公開入口導向可記錄成績的班級版
+- 2026-12-09 · [a802996](https://github.com/h67587840/final/commit/a80299604e2c1f1f0d0cc863efe38f27a136ef65) 整理班級追蹤方式及雙語評量工具
+- 2026-12-10 · [ca29bd6](https://github.com/h67587840/final/commit/ca29bd6d5ea51d2e4d4e790b684ad1a978b9f950) 加入指定的遊戲封面與教學設計圖
+- 2026-12-10 · [bce5e66](https://github.com/h67587840/final/commit/bce5e66f6a98810abaee49c9d946b4cbaa4feef2) 更新班級版指定的遊戲版本以顯示新圖
+- 2026-12-14 · [d5c6687](https://github.com/h67587840/final/commit/d5c6687e4f8ba3139b258146512c151d11831339) 限制教師初始化函式，按固定題庫核對紀錄與分數，保護已結束場次
+- 2026-12-14 · [b3a9302](https://github.com/h67587840/final/commit/b3a93024ecbcaba38589c253e8b42fffa6f03c4c) 更新首頁提示詞並發布獨立的提示詞網頁
+
+</details>
+
+[查看主分支後續更新](https://github.com/h67587840/final/commits/main/)
+
 ## 牛奶盒主題的提示詞演進
 
 以下依老師的歷次要求整理，可逐段複製使用。問卷與分析段落記錄研究需求，統計數值須等實際資料收齊後產生。
