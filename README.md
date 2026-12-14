@@ -20,8 +20,10 @@
 | 2026-12-09 | [學生入口與教師評量](https://github.com/h67587840/final/tree/a80299604e2c1f1f0d0cc863efe38f27a136ef65) | 公開遊戲入口導向班級版，教師手冊補上班級紀錄與中英雙語評量工具。 |
 | 2026-12-10 | [插畫封面與教學設計](https://github.com/h67587840/final/tree/bce5e66f6a98810abaee49c9d946b4cbaa4feef2) | 學生從指定封面進入遊戲，可在玩法說明查看教學設計圖；班級部署改用此遊戲版本。 |
 | 2026-12-14 | [成績保護與提示詞網頁](https://github.com/h67587840/final/tree/b3a93024ecbcaba38589c253e8b42fffa6f03c4c) | 後台依固定題庫重算測驗分數並保護結束場次，更新可複製的提示詞與公開網頁。 |
+| 2026-12-14 | [怪物出生格修正](https://github.com/h67587840/final/tree/3d4d5fb6bca3e84472be27e7beb562545b586e5f) | 預定出生格已有角色時，怪物改在最近的空格出現。 |
+| 2026-12-14 | [操作短音效](https://github.com/h67587840/final/tree/9b30ed59f3e1212bc468031d4080002949ba7a17) | 按鈕、選角、移動與攻擊提供約 60 毫秒的提示音。開始畫面與戰鬥操作區皆可切換音效。 |
 
-<details><summary>逐次提交明細（44 筆）</summary>
+<details><summary>逐次提交明細（49 筆）</summary>
 
 - 2026-11-26 · [c35d990](https://github.com/h67587840/final/commit/c35d99067f23f67e7d741089d692096596e4fbd1) 上傳第一版網頁遊戲
 - 2026-11-26 · [bc6450a](https://github.com/h67587840/final/commit/bc6450ac837c225f7a0308c741eab49f229fca90) 上傳完整戰棋專案
@@ -67,6 +69,11 @@
 - 2026-12-10 · [bce5e66](https://github.com/h67587840/final/commit/bce5e66f6a98810abaee49c9d946b4cbaa4feef2) 更新班級版指定的遊戲版本以顯示新圖
 - 2026-12-14 · [d5c6687](https://github.com/h67587840/final/commit/d5c6687e4f8ba3139b258146512c151d11831339) 限制教師初始化函式，按固定題庫核對紀錄與分數，保護已結束場次
 - 2026-12-14 · [b3a9302](https://github.com/h67587840/final/commit/b3a93024ecbcaba38589c253e8b42fffa6f03c4c) 更新首頁提示詞並發布獨立的提示詞網頁
+- 2026-12-14 · [210232d](https://github.com/h67587840/final/commit/210232df647fc9eae5daa2e9c5cd5f9f1b5887c5) 加入歷代版本紀錄
+- 2026-12-14 · [cb3d3f1](https://github.com/h67587840/final/commit/cb3d3f1377ad3885f5b1b14413689255a65baadd) 怪物改在最近的空格出現
+- 2026-12-14 · [3d4d5fb](https://github.com/h67587840/final/commit/3d4d5fb6bca3e84472be27e7beb562545b586e5f) 班級版套用出生格修正
+- 2026-12-14 · [42fd393](https://github.com/h67587840/final/commit/42fd3933c96a674f2d26e0b43807d3ba68f53654) 加入短操作音效與靜音開關
+- 2026-12-14 · [9b30ed5](https://github.com/h67587840/final/commit/9b30ed59f3e1212bc468031d4080002949ba7a17) 班級版套用操作音效
 
 </details>
 
