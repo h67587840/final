@@ -8,8 +8,8 @@
 #openGame{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:8px;padding:0 0 max(12px,env(safe-area-inset-bottom));border-radius:0;background:transparent;color:#fff4d2}
 #openGame img{width:100%;height:100%;object-fit:contain}
 #openGame span{font-size:clamp(16px,2vw,22px)}
-.designPoster{display:block;width:100%;height:auto;margin:10px 0 18px}</style></head><body><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
-<div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><div id="classroom" hidden><label for="seatCode">座號／組別代碼</label><input id="seatCode" maxlength="12" autocomplete="off" placeholder="例如 05 或 A2"><p>此班級版會將作答及進度傳給老師。請使用代碼，勿填姓名。</p></div><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
+.designPoster{display:block;width:100%;height:auto;margin:10px 0 18px}</style></head><body><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
+<div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><div id="classroom" hidden><label for="seatCode">座號／組別代碼</label><input id="seatCode" maxlength="12" autocomplete="off" placeholder="例如 05 或 A2"><p>此班級版會將作答及進度傳給老師。請使用代碼，勿填姓名。</p></div><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
 <dialog id="gameCover" aria-label="牛奶盒綠色戰線：永續循環大作戰">
   <button type="button" id="openGame" autofocus><img src="assets/adventure-cover.png" alt="牛奶盒綠色戰線：永續循環大作戰"><span>點一下畫面或按任意鍵開始</span></button>
 </dialog>
@@ -187,7 +187,47 @@ function startBattleQuiz(enemy) {
   qIndex = 0;
   showQuestion(BANK[quizList[0]], 'battle', enemyNo, 3);
 }
-function chooseCell(x,y){if(phase!=='battle')return;const u=unitAt(x,y);if(selected&&selected.team==='p'&&!selected.acted){if(!selected.moved&&moveCells.some(p=>p[0]===x&&p[1]===y)){selected.x=x;selected.y=y;selected.moved=true;selected.windSteps=0;moveCells=[];attackCells=targets(selected).map(v=>[v.x,v.y]);setHint('已移動。若敵人在攻擊範圍內，點紅色敵人攻擊；也可待機。');paint();return}if(u&&u.team==='e'&&attackCells.some(p=>p[0]===x&&p[1]===y)){u.hp-=selected.atk;if(u.hp<=0){u.hp=0;u.pending=true;selected.acted=true;setHint('敵人倒下！回答題目才能徹底淨化。');startBattleQuiz(u);paint();return}else{selected.acted=true;setHint('攻擊命中。點另一位我方角色繼續。');advanceAfterAction();return}}if(u&&u.team==='p'&&!u.acted){selected=u;moveCells=u.moved?[]:reachable(u);attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'｜移動 '+u.move+' 格｜攻擊距離 '+u.range+' 格。');paint();return}if(selected&&u&&u.team==='e'&&dist(selected,u)<=selected.range){u.hp-=selected.atk;if(u.hp<=0){u.hp=0;u.pending=true;selected.acted=true;startBattleQuiz(u);paint();return}else{selected.acted=true;setHint('攻擊命中。');advanceAfterAction()}return}}if(u&&u.team==='p'&&!u.acted){selected=u;moveCells=u.moved?[]:reachable(u);attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'已選取，點藍色格移動，或點範圍內敵人攻擊。');paint()}}
+let clickAudio, soundEnabled=true;
+try { soundEnabled=localStorage.getItem('milk-click-sound')!=='off'; } catch {}
+function syncSoundButtons(){
+  document.querySelectorAll('[data-click-sound]').forEach(button=>{
+    button.textContent=soundEnabled?'音效：開':'音效：關';
+    button.setAttribute('aria-pressed',String(soundEnabled));
+  });
+}
+function playClick(){
+  if(!soundEnabled)return;
+  try {
+    const Audio=window.AudioContext || window.webkitAudioContext;
+    if(!Audio)return;
+    clickAudio ||= new Audio();
+    if(clickAudio.state!=='running')clickAudio.resume().catch(()=>{});
+    const now=clickAudio.currentTime, oscillator=clickAudio.createOscillator(), gain=clickAudio.createGain();
+    oscillator.type='sine';
+    oscillator.frequency.setValueAtTime(690,now);
+    oscillator.frequency.exponentialRampToValueAtTime(490,now+0.055);
+    gain.gain.setValueAtTime(0.0001,now);
+    gain.gain.exponentialRampToValueAtTime(0.065,now+0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001,now+0.055);
+    oscillator.connect(gain);
+    gain.connect(clickAudio.destination);
+    oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+    oscillator.start(now);
+    oscillator.stop(now+0.06);
+  } catch {}
+}
+syncSoundButtons();
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button || button.disabled)return;
+  if(button.hasAttribute('data-click-sound')){
+    soundEnabled=!soundEnabled;
+    try {localStorage.setItem('milk-click-sound',soundEnabled?'on':'off')} catch {}
+    syncSoundButtons();
+  }
+  playClick();
+},true);
+function chooseCell(x,y){if(phase!=='battle')return;const u=unitAt(x,y);if(selected&&selected.team==='p'&&!selected.acted){if(!selected.moved&&moveCells.some(p=>p[0]===x&&p[1]===y)){playClick();selected.x=x;selected.y=y;selected.moved=true;selected.windSteps=0;moveCells=[];attackCells=targets(selected).map(v=>[v.x,v.y]);setHint('已移動。若敵人在攻擊範圍內，點紅色敵人攻擊；也可待機。');paint();return}if(u&&u.team==='e'&&attackCells.some(p=>p[0]===x&&p[1]===y)){playClick();u.hp-=selected.atk;if(u.hp<=0){u.hp=0;u.pending=true;selected.acted=true;setHint('敵人倒下！回答題目才能徹底淨化。');startBattleQuiz(u);paint();return}else{selected.acted=true;setHint('攻擊命中。點另一位我方角色繼續。');advanceAfterAction();return}}if(u&&u.team==='p'&&!u.acted){playClick();selected=u;moveCells=u.moved?[]:reachable(u);attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'｜移動 '+u.move+' 格｜攻擊距離 '+u.range+' 格。');paint();return}if(selected&&u&&u.team==='e'&&dist(selected,u)<=selected.range){playClick();u.hp-=selected.atk;if(u.hp<=0){u.hp=0;u.pending=true;selected.acted=true;startBattleQuiz(u);paint();return}else{selected.acted=true;setHint('攻擊命中。');advanceAfterAction()}return}}if(u&&u.team==='p'&&!u.acted){playClick();selected=u;moveCells=u.moved?[]:reachable(u);attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'已選取，點藍色格移動，或點範圍內敵人攻擊。');paint()}}
 function advanceAfterAction() {
   selected = null;
   moveCells = [];
@@ -324,6 +364,7 @@ const classScores = (() => {
 if (location.hostname !== 'h67587840.github.io') {
   const cover = document.getElementById('gameCover');
   function openGame(event) {
+    if(event.type==="keydown")playClick();
     event.preventDefault();
     cover.removeEventListener('keydown', openGame);
     cover.close();
