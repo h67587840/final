@@ -8,7 +8,24 @@
 #openGame{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:8px;padding:0 0 max(12px,env(safe-area-inset-bottom));border-radius:0;background:transparent;color:#fff4d2}
 #openGame img{width:100%;height:100%;object-fit:contain}
 #openGame span{font-size:clamp(16px,2vw,22px)}
-.designPoster{display:block;width:100%;height:auto;margin:10px 0 18px}</style></head><body><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
+.designPoster{display:block;width:100%;height:auto;margin:10px 0 18px}
+#duel{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background-color:#183b38;background-position:center;background-size:cover;overflow:hidden}
+#duel[open]{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:clamp(8px,4vw,70px);padding:3vmin}
+#duel h2{grid-column:1/-1;text-align:center;font-size:clamp(17px,3.2vmin,34px);color:white;text-shadow:0 2px 6px black;margin:0}
+.duelist{position:relative;min-width:0;display:grid;justify-items:center;gap:1vmin}
+.duelist img{width:100%;height:clamp(68px,43vmin,420px);object-fit:contain;filter:drop-shadow(0 8px 5px #172c3380)}
+.duelist footer{background:#102f32ed;padding:.45em .8em;border-radius:10px;width:min(95%,23rem);box-sizing:border-box;text-align:center;font-size:clamp(14px,2.6vmin,25px);line-height:1.35}
+.duelist progress{display:block;width:100%;height:.55em;accent-color:#79d9a7}
+.duelist[data-team="e"] progress{accent-color:#ffad72}
+.duelist output{position:absolute;top:12%;color:#fff4c4;font-weight:900;font-size:clamp(24px,7vmin,80px);text-shadow:0 2px 4px #602912}
+.duelist[data-team="p"]{--lunge:15vw;--recoil:-2vw}
+.duelist[data-team="e"]{--lunge:-15vw;--recoil:2vw}
+.duelist.strike img{animation:duel-strike .65s ease-in-out}
+.duelist.impact img{animation:duel-impact .32s ease-out}
+@keyframes duel-strike{0%,100%{transform:translateX(0)}25%{transform:translateX(var(--recoil))}56%{transform:translateX(var(--lunge)) scale(1.07)}}
+@keyframes duel-impact{35%{transform:translateX(var(--recoil)) rotate(3deg);filter:brightness(1.4)}}
+@media(prefers-reduced-motion:reduce){.duelist.strike img,.duelist.impact img{animation:none}}
+</style></head><body><dialog id="duel" aria-labelledby="duelTitle"><h2 id="duelTitle"></h2><div class="duelist" data-team="p"><img alt=""><footer><strong></strong><progress></progress><span></span></footer><output></output></div><div class="duelist" data-team="e"><img alt=""><footer><strong></strong><progress></progress><span></span></footer><output></output></div></dialog><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
 <div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><div id="classroom" hidden><label for="seatCode">座號／組別代碼</label><input id="seatCode" maxlength="12" autocomplete="off" placeholder="例如 05 或 A2"><p>此班級版會將作答及進度傳給老師。請使用代碼，勿填姓名。</p></div><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
 <dialog id="gameCover" aria-label="牛奶盒綠色戰線：永續循環大作戰">
   <button type="button" id="openGame" autofocus><img src="assets/adventure-cover.png" alt="牛奶盒綠色戰線：永續循環大作戰"><span>點一下畫面或按任意鍵開始</span></button>
@@ -227,7 +244,65 @@ document.addEventListener('click',event=>{
   }
   playClick();
 },true);
-function chooseCell(x,y){if(phase!=='battle')return;const u=unitAt(x,y);if(selected&&selected.team==='p'&&!selected.acted){if(!selected.moved&&moveCells.some(p=>p[0]===x&&p[1]===y)){playClick();selected.x=x;selected.y=y;selected.moved=true;selected.windSteps=0;moveCells=[];attackCells=targets(selected).map(v=>[v.x,v.y]);setHint('已移動。若敵人在攻擊範圍內，點紅色敵人攻擊；也可待機。');paint();return}if(u&&u.team==='e'&&attackCells.some(p=>p[0]===x&&p[1]===y)){playClick();u.hp-=selected.atk;if(u.hp<=0){u.hp=0;u.pending=true;selected.acted=true;setHint('敵人倒下！回答題目才能徹底淨化。');startBattleQuiz(u);paint();return}else{selected.acted=true;setHint('攻擊命中。點另一位我方角色繼續。');advanceAfterAction();return}}if(u&&u.team==='p'&&!u.acted){playClick();selected=u;moveCells=u.moved?[]:reachable(u);attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'｜移動 '+u.move+' 格｜攻擊距離 '+u.range+' 格。');paint();return}if(selected&&u&&u.team==='e'&&dist(selected,u)<=selected.range){playClick();u.hp-=selected.atk;if(u.hp<=0){u.hp=0;u.pending=true;selected.acted=true;startBattleQuiz(u);paint();return}else{selected.acted=true;setHint('攻擊命中。');advanceAfterAction()}return}}if(u&&u.team==='p'&&!u.acted){playClick();selected=u;moveCells=u.moved?[]:reachable(u);attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'已選取，點藍色格移動，或點範圍內敵人攻擊。');paint()}}
+const duel=el('duel');
+duel.addEventListener('cancel',event=>event.preventDefault());
+async function resolveAttack(attacker,defender){
+  const cardFor=unit=>duel.querySelector('[data-team="'+unit.team+'"]');
+  function showHp(unit){
+    const card=cardFor(unit), bar=card.querySelector('progress');
+    bar.max=unit.max; bar.value=unit.hp;
+    card.querySelector('span').textContent='HP '+unit.hp+' / '+unit.max;
+  }
+  for(const unit of [attacker,defender]){
+    const card=cardFor(unit);
+    card.classList.remove('strike','impact');
+    card.querySelector('img').src=SPRITES[unit.id].src;
+    card.querySelector('strong').textContent=(unit.team==='p'?'我方 · ':'敵方 · ')+unit.name;
+    card.querySelector('output').textContent='';
+    showHp(unit);
+  }
+  el('duelTitle').textContent=attacker.name+' 攻擊 '+defender.name;
+  duel.style.backgroundImage='linear-gradient(0deg,#10282fe8,transparent 65%,#173234aa),url("'+BACKDROPS[si].src+'")';
+  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  duel.showModal();
+  try{
+    cardFor(attacker).classList.add('strike');
+    await pause(reduced?80:355);
+    const before=defender.hp;
+    defender.hp=Math.max(0,before-attacker.atk);
+    cardFor(defender).classList.add('impact');
+    cardFor(defender).querySelector('output').textContent='−'+(before-defender.hp);
+    showHp(defender);
+    await pause(reduced?450:650);
+  }finally{duel.close()}
+}
+async function chooseCell(x,y){
+  if(phase!=='battle')return;
+  const u=unitAt(x,y);
+  if(selected?.team==='p'&&!selected.acted){
+    if(!selected.moved&&moveCells.some(p=>p[0]===x&&p[1]===y)){
+      playClick();selected.x=x;selected.y=y;selected.moved=true;selected.windSteps=0;
+      moveCells=[];attackCells=targets(selected).map(v=>[v.x,v.y]);
+      setHint('已移動。若敵人在攻擊範圍內，點紅色敵人攻擊；也可待機。');paint();return;
+    }
+    if(u?.team==='e'&&dist(selected,u)<=selected.range){
+      const attacker=selected;
+      playClick();phase='attack';attacker.acted=true;
+      await resolveAttack(attacker,u);
+      if(u.hp===0){
+        u.pending=true;setHint('敵人倒下！回答題目才能徹底淨化。');startBattleQuiz(u);paint();
+      }else{
+        phase='battle';setHint('攻擊命中。點另一位我方角色繼續。');advanceAfterAction();
+      }
+      return;
+    }
+  }
+  if(u?.team==='p'&&!u.acted){
+    playClick();selected=u;moveCells=u.moved?[]:reachable(u);
+    attackCells=targets(u).map(v=>[v.x,v.y]);setHint(u.name+'已選取，點藍色格移動，或點範圍內敵人攻擊。');paint();
+  }
+}
 function advanceAfterAction() {
   selected = null;
   moveCells = [];
@@ -247,7 +322,7 @@ function announceTurn(message, enemy = false) {
     resolve();
   }, 1000));
 }
-async function endTurn(){if(phase!=='battle')return;selected=null;moveCells=[];attackCells=[];phase='enemy';setHint('敵方回合…');paint();await announceTurn('我方回合結束｜敵方回合開始', true);units.filter(u=>u.team==='e').forEach(e=>{const ps=units.filter(u=>u.team==='p');if(!ps.length)return;const t=ps.slice().sort((a,b)=>dist(e,a)-dist(e,b))[0];if(dist(e,t)<=e.range){t.hp-=e.atk;if(t.hp<=0)units=units.filter(x=>x!==t);return}const dx=Math.sign(t.x-e.x),dy=Math.sign(t.y-e.y);const opts=[[e.x+dx,e.y],[e.x,e.y+dy],[e.x-dx,e.y],[e.x,e.y-dy]];for(const [x,y] of opts){if(x>=0&&x<W&&y>=0&&y<H&&!unitAt(x,y)){e.x=x;e.y=y;break}}});paint();if(!units.some(u=>u.team==='p')){await announceTurn('敵方回合結束', true);finishGame(false);return}await announceTurn('敵方回合結束｜第 '+(turn+1)+' 回合輪到我方');units.filter(u=>u.team==='p').forEach(u=>{u.acted=false;u.moved=false});phase='battle';turn++;selected=null;setHint('第 '+turn+' 回合：點選我方角色。');paint()}
+async function endTurn(){if(phase!=='battle')return;selected=null;moveCells=[];attackCells=[];phase='enemy';setHint('敵方回合…');paint();await announceTurn('我方回合結束｜敵方回合開始', true);for(const e of units.filter(u=>u.team==='e')){const ps=units.filter(u=>u.team==='p');if(!ps.length)break;const t=ps.slice().sort((a,b)=>dist(e,a)-dist(e,b))[0];if(dist(e,t)<=e.range){await resolveAttack(e,t);if(t.hp<=0)units=units.filter(x=>x!==t);continue}const dx=Math.sign(t.x-e.x),dy=Math.sign(t.y-e.y);const opts=[[e.x+dx,e.y],[e.x,e.y+dy],[e.x-dx,e.y],[e.x,e.y-dy]];for(const [x,y] of opts){if(x>=0&&x<W&&y>=0&&y<H&&!unitAt(x,y)){e.x=x;e.y=y;break}}}paint();if(!units.some(u=>u.team==='p')){await announceTurn('敵方回合結束', true);finishGame(false);return}await announceTurn('敵方回合結束｜第 '+(turn+1)+' 回合輪到我方');units.filter(u=>u.team==='p').forEach(u=>{u.acted=false;u.moved=false});phase='battle';turn++;selected=null;setHint('第 '+turn+' 回合：點選我方角色。');paint()}
 
 let guidanceReady = false;
 const skillDetails = {
