@@ -13,19 +13,19 @@
 #duel[open]{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:clamp(8px,4vw,70px);padding:3vmin}
 #duel h2{grid-column:1/-1;text-align:center;font-size:clamp(17px,3.2vmin,34px);color:white;text-shadow:0 2px 6px black;margin:0}
 .duelist{position:relative;min-width:0;display:grid;justify-items:center;gap:1vmin}
-.duelist img{width:100%;height:clamp(68px,43vmin,420px);object-fit:contain;filter:drop-shadow(0 8px 5px #172c3380)}
+.duelist canvas{width:min(44vw,52vmin,480px);height:auto;aspect-ratio:1;object-fit:contain}
 .duelist footer{background:#102f32ed;padding:.45em .8em;border-radius:10px;width:min(95%,23rem);box-sizing:border-box;text-align:center;font-size:clamp(14px,2.6vmin,25px);line-height:1.35}
 .duelist progress{display:block;width:100%;height:.55em;accent-color:#79d9a7}
 .duelist[data-team="e"] progress{accent-color:#ffad72}
 .duelist output{position:absolute;top:12%;color:#fff4c4;font-weight:900;font-size:clamp(24px,7vmin,80px);text-shadow:0 2px 4px #602912}
 .duelist[data-team="p"]{--lunge:15vw;--recoil:-2vw}
 .duelist[data-team="e"]{--lunge:-15vw;--recoil:2vw}
-.duelist.strike img{animation:duel-strike .65s ease-in-out}
-.duelist.impact img{animation:duel-impact .32s ease-out}
+.duelist.strike canvas{animation:duel-strike .65s ease-in-out}
+.duelist.impact canvas{animation:duel-impact .32s ease-out}
 @keyframes duel-strike{0%,100%{transform:translateX(0)}25%{transform:translateX(var(--recoil))}56%{transform:translateX(var(--lunge)) scale(1.07)}}
 @keyframes duel-impact{35%{transform:translateX(var(--recoil)) rotate(3deg);filter:brightness(1.4)}}
-@media(prefers-reduced-motion:reduce){.duelist.strike img,.duelist.impact img{animation:none}}
-</style></head><body><dialog id="duel" aria-labelledby="duelTitle"><h2 id="duelTitle"></h2><div class="duelist" data-team="p"><img alt=""><footer><strong></strong><progress></progress><span></span></footer><output></output></div><div class="duelist" data-team="e"><img alt=""><footer><strong></strong><progress></progress><span></span></footer><output></output></div></dialog><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
+@media(prefers-reduced-motion:reduce){.duelist.strike canvas,.duelist.impact canvas{animation:none}}
+</style></head><body><dialog id="duel" aria-labelledby="duelTitle"><h2 id="duelTitle"></h2><div class="duelist" data-team="p"><canvas width="128" height="128" aria-hidden="true"></canvas><footer><strong></strong><progress></progress><span></span></footer><output></output></div><div class="duelist" data-team="e"><canvas width="128" height="128" aria-hidden="true"></canvas><footer><strong></strong><progress></progress><span></span></footer><output></output></div></dialog><div id="turnBanner" role="status" aria-live="polite" aria-atomic="true"></div><main class="app"><header class="top"><h1>🥛 牛奶盒綠色戰線：永續循環大作戰</h1><div class="pill" id="stageLabel">準備出發</div></header><div class="board-wrap"><canvas id="board" width="768" height="512" aria-label="回合制戰棋棋盤"></canvas><div class="toast" id="toast"></div></div><section class="hud"><div>🌬️ 通風 <b id="vent">35</b></div><div>💧 節水 <b id="water">25</b></div><div>🪙 永續金幣 <b id="coins">0</b></div><div>臭氣 <b id="odor">0</b>/10</div><div class="hint" id="hint">選擇角色開始行動。</div><div class="turn-status" id="turnStatus">原色＝尚可行動　灰色＝已完成本回合行動</div><div class="inventory" id="bag">背包：尚無道具</div></section><nav class="bar"><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><button id="skill">使用職業技能</button><button class="secondary" id="wait">待機</button><button class="secondary" id="cancel">取消選擇</button></nav></main>
 <div class="panel" id="start"><section class="card"><h2>修復永續能量水晶</h2><p>小乳邀請環保夥伴深入五個校園區域。移動、靠近危機怪並攻擊；打倒後回答永續題目，答對才能消除危機。</p><div id="classroom" hidden><label for="seatCode">座號／組別代碼</label><input id="seatCode" maxlength="12" autocomplete="off" placeholder="例如 05 或 A2"><p>此班級版會將作答及進度傳給老師。請使用代碼，勿填姓名。</p></div><label for="playerName">隊長名字</label><input id="playerName" value="綠色隊長" maxlength="10"><div class="small">限 1–10 個中英文或數字；系統會拒絕不當名稱。</div><label>選擇領隊職業</label><div class="role-grid" id="roles"></div><button type="button" class="secondary" data-click-sound aria-pressed="true" aria-label="操作音效">音效：開</button><p id="startError" class="feedback"></p><button id="startBtn" style="width:100%">開始冒險（前測 5 題）</button></section></div>
 <dialog id="gameCover" aria-label="牛奶盒綠色戰線：永續循環大作戰">
   <button type="button" id="openGame" autofocus><img src="assets/adventure-cover.png" alt="牛奶盒綠色戰線：永續循環大作戰"><span>點一下畫面或按任意鍵開始</span></button>
@@ -244,6 +244,34 @@ document.addEventListener('click',event=>{
   }
   playClick();
 },true);
+// Combat-only silhouettes in the original 128 × 128 sprite coordinates.
+const duelMasks={
+  swordsman: 'M18 64L25 60 34 61 41 68 39 72 33 72 32 76 45 77 43 72 47 65 43 61 44 53 52 46 54 34 61 31 70 32 73 38 73 47 79 46 86 50 90 60 88 71 84 83 92 85 92 90 84 90 88 99 88 112 77 112 75 103 69 95 66 88 61 94 58 105 45 107 43 103 49 100 48 94 51 85 43 83 41 89 33 95 23 94 18 91 18 84 24 81 25 78 18 76Z',
+  sorcerer: 'M41 47L44 42 51 40 56 45 67 43 79 31 87 29 95 32 97 43 88 37 87 46 104 57 104 62 94 64 96 69 87 67 96 77 104 90 104 103 98 105 98 96 93 93 96 102 93 105 92 112 85 113 82 106 68 108 58 104 56 109 53 106 52 96 47 102 46 95 52 83 54 79 50 78 49 72 46 56 42 54Z M50 56L55 57 58 64 63 67 55 72Z',
+  archer: 'M37 54L42 52 51 57 51 45 55 34 68 25 81 22 79 29 82 38 85 46 83 55 92 64 99 69 98 74 95 76 96 85 93 90 88 85 83 85 83 94 77 92 74 88 71 89 71 98 67 105 60 105 60 96 54 94 49 88 47 81 43 86 41 89 39 85 40 75 43 64Z M46 60L52 63 48 69Z',
+  knight: 'M44 49L48 38 55 33 65 31 74 34 80 42 81 51 86 49 86 58 82 64 84 70 82 76 85 90 84 96 80 96 77 102 73 107 66 107 64 103 53 103 50 98 46 99 43 94 45 85 44 78 48 72 47 65 51 61 45 59Z',
+  goblin: 'M44 49L54 50 60 44 68 43 76 47 77 51 85 50 80 58 75 62 82 66 86 78 85 85 80 87 76 84 75 77 72 81 75 89 78 101 73 103 66 101 66 88 60 86 57 94 50 95 48 90 42 86 41 80 47 75 49 68 54 64 52 58Z M54 75L57 72 56 81 52 84Z',
+  golem: 'M36 83L38 72 44 63 51 58 60 56 70 57 80 65 85 75 93 83 93 92 87 98 74 101 53 101 43 98 36 92Z',
+  wolf: 'M22 56L30 50 34 43 34 34 40 38 44 38 47 44 58 43 68 48 86 49 90 53 100 52 106 44 107 51 102 57 91 59 95 67 101 72 101 84 98 88 91 88 92 79 86 75 80 69 75 76 65 76 72 69 64 66 57 77 51 88 42 89 42 85 50 78 52 70 43 78 34 81 34 76 44 68 46 61 39 59 32 64 24 62Z',
+  bandit_archer: 'M16 72L31 70 36 72 47 72 50 66 58 64 57 60 46 58 43 54 44 49 51 42 59 37 61 32 68 35 74 36 82 46 84 53 91 60 90 75 86 78 106 80 112 77 114 80 111 90 105 97 95 98 89 96 88 106 84 112 73 111 74 106 78 103 73 91 69 99 55 102 54 98 61 93 57 87 61 79 48 79 46 76 34 77 30 79 16 76Z M90 84L108 84 103 90 96 91Z',
+  boss: 'M13 54L19 53 44 64 47 54 54 48 55 36 59 29 67 27 74 30 78 42 82 42 89 49 87 55 91 69 95 82 95 100 90 98 86 91 86 108 77 109 75 100 69 88 64 88 60 97 50 98 49 94 54 87 50 91 53 76 46 75 42 79 38 75 35 71 13 60Z'
+};
+function setDuelSprite(card,unit){
+  const canvas=card.querySelector('canvas');
+  const sprite=SPRITES[unit.id];
+  const context=canvas.getContext('2d');
+  canvas.dataset.sprite=unit.id;
+  context.clearRect(0,0,128,128);
+  function drawSprite(){
+    if(canvas.dataset.sprite!==unit.id)return;
+    context.save();
+    if(duelMasks[unit.id])context.clip(new Path2D(duelMasks[unit.id]),'evenodd');
+    context.drawImage(sprite,0,0,128,128);
+    context.restore();
+  }
+  if(sprite.naturalWidth)drawSprite();
+  else sprite.addEventListener('load',drawSprite,{once:true});
+}
 const duel=el('duel');
 duel.addEventListener('cancel',event=>event.preventDefault());
 async function resolveAttack(attacker,defender){
@@ -256,7 +284,7 @@ async function resolveAttack(attacker,defender){
   for(const unit of [attacker,defender]){
     const card=cardFor(unit);
     card.classList.remove('strike','impact');
-    card.querySelector('img').src=SPRITES[unit.id].src;
+    setDuelSprite(card,unit);
     card.querySelector('strong').textContent=(unit.team==='p'?'我方 · ':'敵方 · ')+unit.name;
     card.querySelector('output').textContent='';
     showHp(unit);
